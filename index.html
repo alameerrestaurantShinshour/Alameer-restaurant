@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#FBF4E8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="مطعم الأمير - مشويات، طواجن، بيتزا، كريب وأكثر. تحت إدارة الشيف أمير بدر والشيف محمد بدر. توصيل سريع لجميع المناطق.">
+<title>مطعم الأمير | الشيف أمير بدر</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="اللوجو.png">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22:%22%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%22,%22short_name%22:%22%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%22,%22start_url%22:%22/%22,%22scope%22:%22/%22,%22display%22:%22standalone%22,%22theme_color%22:%22%23E23B24%22,%22background_color%22:%22%23FBF4E8%22,%22icons%22:%5B%7B%22src%22:%22%D8%A7%D9%84%D9%84%D9%88%D8%AC%D9%88.png%22,%22sizes%22:%22192x192%22,%22type%22:%22image/png%22,%22purpose%22:%22any%22%7D,%7B%22src%22:%22%D8%A7%D9%84%D9%84%D9%88%D8%AC%D9%88.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22,%22purpose%22:%22maskable%22%7D%5D%7D">
+<meta name="apple-mobile-web-app-title" content="مطعم الأمير">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Marhey:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          cairo: ['Cairo', 'sans-serif'],
+          marhey: ['Marhey', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            ember: '#B3241C',
+            emberBright: '#E23B24',
+            gold: '#C9A24B',
+            goldBright: '#E4C572',
+            char: '#12100D',
+            charCard: '#1C1815',
+            charCard2: '#221D18',
+            cream: '#FBF4E8',
+            creamCard: '#FFFFFF',
+            creamBg: '#F4ECDC',
+          }
+        },
+        boxShadow: {
+          ember: '0 10px 40px -10px rgba(179,36,28,0.45)',
+          gold: '0 10px 40px -10px rgba(201,162,75,0.35)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{ --grain-opacity: 0.05; }
+
+  * { transition: background-color .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease; }
+  html, body { max-width: 100%; overflow-x: hidden; scrollbar-gutter: stable; }
+  img, video, iframe { max-width: 100%; height: auto; }
+  body { font-family:'Cairo',sans-serif; }
+
+  .grain::before{
+    content:"";
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+  }
+
+  @keyframes emberPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(226,59,36,0.55), 0 0 60px 10px rgba(201,162,75,0.25); transform: scale(1); }
+    50% { box-shadow: 0 0 0 18px rgba(226,59,36,0), 0 0 80px 20px rgba(201,162,75,0.4); transform: scale(1.03); }
+  }
+  @keyframes emberSpin { to { transform: rotate(360deg); } }
+  .ember-ring{
+    animation: emberSpin 3.5s linear infinite;
+    background: conic-gradient(from 0deg, #E23B24, #C9A24B, #B3241C, #E4C572, #E23B24);
+  }
+  .ember-core{ animation: emberPulse 2.2s ease-in-out infinite; }
+
+  @keyframes flicker {
+    0%,100%{ opacity:1; } 45%{ opacity:.85; } 50%{ opacity:1; } 72%{ opacity:.9; }
+  }
+  .flicker{ animation: flicker 3s ease-in-out infinite; }
+
+  @keyframes fireBurn {
+    0% { height: 0; opacity: 0.6; }
+    20% { height: 120px; opacity: 0.8; }
+    50% { height: 180px; opacity: 1; }
+    75% { height: 150px; opacity: 0.85; }
+    100% { height: 200px; opacity: 0.7; }
+  }
+
+  @keyframes flameFlicker {
+    0%, 100% { opacity: 0.8; transform: scaleX(1) skewY(0deg); }
+    25% { opacity: 1; transform: scaleX(0.95) skewY(-2deg); }
+    50% { opacity: 0.9; transform: scaleX(1.05) skewY(2deg); }
+    75% { opacity: 0.95; transform: scaleX(0.98) skewY(-1deg); }
+  }
+
+  .fire-element {
+    animation: fireBurn 2.5s ease-in-out infinite, flameFlicker 1.8s ease-in-out infinite;
+  }
+
+  h1,h2,h3 { text-shadow: 0 2px 20px rgba(0,0,0,0.12); }
+
+  .menu-card{
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1.5px 6px rgba(179,36,28,0.04);
+  }
+  .menu-card:hover{ box-shadow: 0 16px 46px rgba(0,0,0,0.14), 0 6px 20px rgba(179,36,28,0.15) !important; }
+
+  header{ box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+
+  .gold-text{ background: linear-gradient(120deg,#E4C572,#C9A24B 45%,#8f6f2b 55%,#E4C572); background-size:200% auto; background-clip:text; -webkit-background-clip:text; color:transparent; filter: drop-shadow(0 2px 10px rgba(201,162,75,0.28)); }
+
+  @keyframes modalFadeIn{ from{opacity:0; transform:scale(.92) translateY(16px);} to{opacity:1; transform:scale(1) translateY(0);} }
+  .modal-animate-in{ animation: modalFadeIn .45s cubic-bezier(.175,.885,.32,1.275) forwards; }
+
+  .cart-badge-bump{ animation: badgeBump .35s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes badgeBump{ 0%{transform:scale(1);} 50%{transform:scale(1.35);} 100%{transform:scale(1);} }
+
+  @keyframes slideUp { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  .slide-up-anim{ animation: slideUp .3s ease-out; }
+
+  @media (max-width:400px){ html{font-size:14px;} }
+  @media (min-width:1280px){ .max-w-7xl{max-width:1280px;} }
+</style>
+</head>
+
+<body class="bg-brand-creamBg text-brand-char antialiased grain">
+
+<!-- ================= شاشة التحميل مع النار الحية ================= -->
+<div id="loader" class="fixed inset-0 z-[999] bg-gradient-to-b from-brand-char via-brand-charCard to-brand-char flex flex-col items-center justify-center gap-8 modal-animate-in">
+  <div class="relative w-32 h-32 md:w-48 md:h-48">
+    <!-- النار المتحركة خلف اللوجو -->
+    <div class="absolute inset-0 flex items-center justify-center overflow-hidden">
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fireGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" style="stop-color:#E23B24;stop-opacity:0" />
+            <stop offset="50%" style="stop-color:#E23B24;stop-opacity:0.8" />
+            <stop offset="100%" style="stop-color:#C9A24B;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <!-- Left flame -->
+        <path class="fire-element" d="M 60 200 Q 40 150 45 100 Q 50 40 80 10 Q 60 60 65 120 Q 70 160 60 200 Z" fill="url(#fireGrad)" opacity="0.7"/>
+        <!-- Center flame -->
+        <path class="fire-element" d="M 100 200 Q 80 140 85 80 Q 90 20 110 0 Q 100 50 105 110 Q 108 160 100 200 Z" fill="url(#fireGrad)" opacity="0.85" style="animation-delay: -0.3s;">
+        </path>
+        <!-- Right flame -->
+        <path class="fire-element" d="M 140 200 Q 160 150 155 100 Q 150 40 120 10 Q 140 60 135 120 Q 130 160 140 200 Z" fill="url(#fireGrad)" opacity="0.7" style="animation-delay: -0.6s;"/>
+      </svg>
+    </div>
+    <!-- اللوجو فوق النار -->
+    <img id="splash-logo" src="اللوجو.png" alt="مطعم الأمير" class="relative z-10 w-full h-full object-contain drop-shadow-2xl">
+  </div>
+  <div class="text-center">
+    <h1 class="text-3xl md:text-4xl font-bold text-brand-goldBright mb-2 flicker">جاري اعداد اشهر الاطباق</h1>
+    <div class="flex gap-2 justify-center mt-6">
+      <div class="w-3 h-3 rounded-full bg-brand-emberBright animate-bounce" style="animation-delay:0s;"></div>
+      <div class="w-3 h-3 rounded-full bg-brand-ember animate-bounce" style="animation-delay:0.2s;"></div>
+      <div class="w-3 h-3 rounded-full bg-brand-goldBright animate-bounce" style="animation-delay:0.4s;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= شاشة التثبيت PWA (في الأسفل) ================= -->
+<div id="pwa-prompt" class="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-brand-charCard rounded-t-3xl shadow-2xl p-4 transform translate-y-full transition-transform duration-300 md:rounded-2xl md:bottom-6 md:right-6 md:left-auto md:w-80">
+  <div class="flex items-start justify-between mb-3">
+    <div class="flex-1">
+      <h3 class="font-bold text-lg mb-1">تثبيت التطبيق</h3>
+      <p class="text-sm text-stone-600 dark:text-stone-400">ثبّت مطعم الأمير على شاشتك الرئيسية للوصول السريع</p>
+    </div>
+    <button onclick="closePWAPrompt()" class="text-xl text-stone-400 hover:text-brand-ember">✕</button>
+  </div>
+  <div class="flex gap-2">
+    <button onclick="installPWA()" class="flex-1 bg-gradient-to-r from-brand-ember to-brand-emberBright text-white font-bold py-2.5 rounded-lg text-sm">ثبّت الآن</button>
+    <button onclick="closePWAPrompt()" class="flex-1 bg-stone-200 dark:bg-brand-charCard2 text-brand-char dark:text-white font-bold py-2.5 rounded-lg text-sm">لاحقاً</button>
+  </div>
+</div>
+
+<!-- ================= الهيدر ================= -->
+<header class="fixed top-0 w-full z-50 bg-brand-cream/95 backdrop-blur-xl border-b border-stone-200/50">
+  <nav class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
+    <a href="#home" class="flex items-center gap-2.5">
+      <img src="اللوجو.png" alt="مطعم الأمير" class="w-10 h-10 object-contain">
+      <span class="font-bold text-lg md:text-xl hidden sm:inline gold-text">الأمير</span>
+    </a>
+    <div class="flex items-center gap-4">
+      <button id="theme-toggle" onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-lg hover:bg-stone-200 transition-all">☀️</button>
+      <button onclick="openCart()" class="relative w-10 h-10 rounded-full bg-gradient-to-l from-brand-ember to-brand-emberBright text-white text-lg flex items-center justify-center hover:shadow-lg transition-all">
+        🛒
+        <span id="nav-cart-count" class="absolute -top-1.5 -left-1.5 bg-brand-gold text-black text-xs font-black w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= محتوى الصفحة الرئيسية ================= -->
+<main class="pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <!-- Hero Section -->
+    <section id="home" class="mb-12 pt-6">
+      <div class="text-center mb-8">
+        <h1 class="text-4xl md:text-5xl font-bold mb-3">مطعم الأمير</h1>
+        <p class="text-stone-600 text-lg">مشويات ، طواجن ، بيتزا ، كريب وأكثر</p>
+        <p class="text-sm text-stone-500 mt-2">تحت إدارة الشيف أمير بدر والشيف محمد بدر</p>
+      </div>
+
+      <!-- عرض صورة الشيف -->
+      <div class="mb-8 rounded-2xl overflow-hidden shadow-lg">
+        <img src="صورة_الشيف.jpeg" alt="الشيف أمير بدر" class="w-full h-auto max-h-96 object-cover">
+      </div>
+
+      <!-- أزرار التواصل السريع -->
+      <div class="grid grid-cols-2 gap-3 mb-8">
+        <button onclick="showPhoneNumberModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg">
+          📞 اتصل الآن
+        </button>
+        <button onclick="showPhoneNumberModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg">
+          💬 اطلب الآن
+        </button>
+      </div>
+    </section>
+
+    <!-- تصفية المنتجات -->
+    <section class="mb-8">
+      <div class="flex gap-2 overflow-x-auto pb-3 scrollbar-hide">
+        <button onclick="filterMenu('all', event)" class="menu-filter-btn active shrink-0 bg-gradient-to-l from-brand-ember to-brand-emberBright text-white font-bold px-5 py-2.5 rounded-full text-sm shadow-md transition-all whitespace-nowrap">🍽️ الكل</button>
+        <button onclick="filterMenu('grills', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">المشويات</button>
+        <button onclick="filterMenu('tajines', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">الطواجن</button>
+        <button onclick="filterMenu('meals', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">الوجبات</button>
+        <button onclick="filterMenu('trays', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">الصواني</button>
+        <button onclick="filterMenu('pizza', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">بيتزا</button>
+        <button onclick="filterMenu('crepe-cheese', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">كريب جبن</button>
+        <button onclick="filterMenu('crepe-meat', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">كريب لحوم</button>
+        <button onclick="filterMenu('crepe-chicken', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">كريب فراخ</button>
+        <button onclick="filterMenu('potato', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">ميكسات بطاطس</button>
+        <button onclick="filterMenu('crepe-mix', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">ميكسات متنوعة</button>
+        <button onclick="filterMenu('sandwiches', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">السندوتشات</button>
+        <button onclick="filterMenu('appetizers', event)" class="menu-filter-btn shrink-0 bg-white border-2 border-stone-200 text-brand-char font-semibold px-5 py-2 rounded-full text-sm transition-all whitespace-nowrap">المقبلات والإضافات</button>
+      </div>
+    </section>
+
+    <!-- شبكة المنتجات (3 في صف) -->
+    <section>
+      <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <!-- يتم ملء هذا عبر JavaScript -->
+      </div>
+
+      <!-- زر العودة لتصفح الأقسام -->
+      <div id="return-categories-btn" class="mt-8 text-center hidden">
+        <button onclick="filterMenu('all', event)" class="bg-gradient-to-r from-brand-ember to-brand-emberBright text-white font-bold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all">العودة لتصفح باقي الأقسام</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= مودال الطبق ================= -->
+<div id="dish-modal" class="hidden fixed inset-0 z-[200] bg-black/50 backdrop-blur-sm flex items-end md:items-center justify-center md:p-4">
+  <div class="bg-white w-full md:w-full md:max-w-md rounded-t-3xl md:rounded-2xl p-6 modal-animate-in max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-start mb-4">
+      <h2 id="dish-modal-name" class="text-2xl font-bold"></h2>
+      <button onclick="closeDishModal()" class="text-2xl text-stone-400 hover:text-brand-ember">✕</button>
+    </div>
+
+    <img id="dish-modal-img" src="" alt="" class="w-full h-48 object-cover rounded-xl mb-4">
+
+    <div class="mb-3">
+      <p class="text-sm text-stone-500">القسم: <span id="dish-modal-cat" class="font-bold"></span></p>
+      <p id="dish-modal-desc" class="text-sm text-stone-600 mt-2 leading-relaxed"></p>
+    </div>
+
+    <!-- اختيار الحجم -->
+    <div id="dish-modal-sizes" class="mb-4 flex flex-col gap-2"></div>
+
+    <!-- التحكم بالكمية -->
+    <div class="flex items-center justify-between mb-6 bg-stone-100 rounded-lg p-3">
+      <button onclick="changeDishQty(-1)" class="w-8 h-8 rounded-full bg-white flex items-center justify-center font-bold text-lg">−</button>
+      <span id="dish-modal-qty" class="font-bold text-lg">1</span>
+      <button onclick="changeDishQty(1)" class="w-8 h-8 rounded-full bg-white flex items-center justify-center font-bold text-lg">+</button>
+    </div>
+
+    <!-- الإجمالي والأزرار -->
+    <div class="mb-4 text-center">
+      <div class="text-sm text-stone-600 mb-2">الإجمالي</div>
+      <div class="text-3xl font-black text-brand-ember mb-4" id="dish-modal-total">0</div>
+    </div>
+
+    <button onclick="confirmAddToCart()" class="w-full bg-gradient-to-r from-brand-ember to-brand-emberBright text-white font-bold py-3 rounded-xl mb-2 hover:shadow-lg transition-all">إضافة إلى الطعام المطلوب</button>
+    <button onclick="closeDishModal()" class="w-full bg-stone-200 text-brand-char font-bold py-3 rounded-xl">إغلاق</button>
+  </div>
+</div>
+
+<!-- ================= مودال اختيار رقم الهاتف ================= -->
+<div id="phone-modal" class="hidden fixed inset-0 z-[250] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl p-6 max-w-sm modal-animate-in">
+    <h2 class="text-2xl font-bold mb-4 text-center">اتصل بنا</h2>
+    <p class="text-stone-600 text-center mb-6">اختر رقم الفرع الذي تريد الاتصال به</p>
+    <div class="flex flex-col gap-3">
+      <a href="tel:+201234567890" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg text-center transition-all">الفرع الأول: +20 123 456 7890</a>
+      <a href="tel:+201098765432" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg text-center transition-all">الفرع الثاني: +20 109 876 5432</a>
+      <button onclick="closePhoneModal()" class="bg-stone-200 text-brand-char font-bold py-3 rounded-lg">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= مودال السلة الرئيسي ================= -->
+<div id="cart-modal" class="hidden fixed inset-0 z-[150] bg-black/50 backdrop-blur-sm flex items-end md:items-center justify-center md:p-4">
+  <div class="bg-white w-full md:max-w-md rounded-t-3xl md:rounded-2xl p-6 modal-animate-in max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold">سلتك</h2>
+      <button onclick="closeCart()" class="text-2xl text-stone-400 hover:text-brand-ember">✕</button>
+    </div>
+
+    <!-- حالة السلة الفارغة -->
+    <div id="cart-empty-state" class="text-center py-8">
+      <div class="text-5xl mb-3">🛒</div>
+      <p class="text-stone-600 font-semibold">سلتك فارغة حالياً</p>
+      <p class="text-sm text-stone-500 mt-2">ابدأ بإضافة أصناف من القائمة</p>
+    </div>
+
+    <!-- قائمة المنتجات -->
+    <div id="cart-items-list" class="mb-6 space-y-3"></div>
+
+    <!-- الإجمالي -->
+    <div class="border-t border-stone-200 pt-4 mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <span class="font-bold text-lg">الإجمالي:</span>
+        <span class="text-2xl font-black text-brand-ember" id="cart-total">0 ج.م</span>
+      </div>
+    </div>
+
+    <!-- أزرار الإجراء -->
+    <div class="flex flex-col gap-2">
+      <button id="cart-checkout-btn" onclick="proceedToCheckout()" class="w-full bg-gradient-to-r from-brand-ember to-brand-emberBright text-white font-bold py-3 rounded-xl hover:shadow-lg transition-all">تأكيد الأوردر</button>
+      <button onclick="closeCart()" class="w-full bg-stone-200 text-brand-char font-bold py-3 rounded-xl">متابعة التسوق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= مودال حذف المنتج من السلة ================= -->
+<div id="delete-confirm-modal" class="hidden fixed inset-0 z-[300] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl p-6 max-w-sm modal-animate-in">
+    <h2 class="text-xl font-bold mb-4 text-center" id="delete-confirm-message"></h2>
+    <div class="flex gap-3">
+      <button id="delete-confirm-yes" class="flex-1 bg-brand-ember hover:bg-brand-emberBright text-white font-bold py-2.5 rounded-lg">نعم</button>
+      <button onclick="closeDeleteConfirm()" class="flex-1 bg-stone-200 text-brand-char font-bold py-2.5 rounded-lg">لا</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= مودال الخطوة الأولى (المقبلات والإضافات) ================= -->
+<div id="appetizers-modal" class="hidden fixed inset-0 z-[150] bg-black/50 backdrop-blur-sm flex items-end md:items-center justify-center md:p-4">
+  <div class="bg-white w-full md:max-w-md rounded-t-3xl md:rounded-2xl p-6 modal-animate-in max-h-[90vh] overflow-y-auto">
+    <h2 class="text-2xl font-bold mb-4">المقبلات والإضافات</h2>
+    <p class="text-stone-600 mb-6">هل تريد إضافة أي مقبلات أو إضافات إلى طلبك؟</p>
+    
+    <div id="appetizers-grid" class="grid grid-cols-2 gap-3 mb-6">
+      <!-- يتم ملء هذا عبر JavaScript -->
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <button onclick="skipAppetizers()" class="w-full bg-stone-200 text-brand-char font-bold py-3 rounded-xl">تخطّي</button>
+      <button onclick="proceedToCheckoutStep2()" class="w-full bg-gradient-to-r from-brand-ember to-brand-emberBright text-white font-bold py-3 rounded-xl">التالي</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= مودال الخطوة الثانية (بيانات التوصيل) ================= -->
+<div id="checkout-modal" class="hidden fixed inset-0 z-[150] bg-black/50 backdrop-blur-sm flex items-end md:items-center justify-center md:p-4">
+  <div class="bg-white w-full md:max-w-md rounded-t-3xl md:rounded-2xl p-6 modal-animate-in max-h-[90vh] overflow-y-auto">
+    <h2 class="text-2xl font-bold mb-4">بيانات التوصيل</h2>
+
+    <form onsubmit="submitOrder(event)" class="space-y-4 mb-6">
+      <div>
+        <label class="block text-sm font-bold mb-2">الاسم</label>
+        <input type="text" id="checkout-name" placeholder="اسمك" required class="w-full border-2 border-stone-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-ember">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">رقم الهاتف</label>
+        <input type="tel" id="checkout-phone" placeholder="01234567890" required class="w-full border-2 border-stone-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-ember" pattern="[0-9+\s-()]*">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">العنوان</label>
+        <textarea id="checkout-address" placeholder="عنوانك بالتفصيل" required class="w-full border-2 border-stone-200 rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-ember resize-none" rows="3"></textarea>
+      </div>
+
+      <div class="bg-stone-50 rounded-lg p-4">
+        <div class="flex justify-between mb-2">
+          <span class="text-sm">المجموع:</span>
+          <span id="checkout-subtotal" class="font-bold">0 ج.م</span>
+        </div>
+        <div class="flex justify-between font-bold text-lg border-t border-stone-200 pt-2">
+          <span>الإجمالي:</span>
+          <span id="checkout-total">~ 0 ج.م + توصيل</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button type="submit" class="w-full bg-gradient-to-r from-brand-ember to-brand-emberBright text-white font-bold py-3 rounded-xl hover:shadow-lg transition-all">إرسال الطلب عبر واتس آب</button>
+        <button type="button" onclick="closeCheckout()" class="w-full bg-stone-200 text-brand-char font-bold py-3 rounded-xl">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= Toast Notifications ================= -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-[400] space-y-2 pointer-events-none"></div>
+
+<!-- ================= Register Service Worker for PWA ================= -->
+<script>
+if ('serviceWorker' in navigator && 'caches' in window) {
+  const swCode = `
+    const CACHE_NAME = 'amir-v1';
+    const urlsToCache = ['/'];
+    self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))); });
+    self.addEventListener('fetch', event => { event.respondWith(caches.match(event.request).then(response => response || fetch(event.request))); });
+  `;
+  try {
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(url);
+  } catch(e) {}
+}
+</script>
+
+<script>
+/* ================= البيانات والحالة ================= */
+let cart = [];
+let activeDish = null;
+let activeDishSize = null;
+let activeDishQty = 1;
+let currentFilter = 'all';
+let deferredPrompt = null;
+let deleteConfirmIndex = null;
+
+const IMG = {
+  // Grills
+  grills_kebab: 'مشكل كباب + كفته.jpg',
+  grills_liver: 'مشكل كباب + كفته.jpg',
+  grills_kofta: 'كريب الامير كفته ضاني.jpg',
+  grills_chicken: 'فرخه شيش.jpg',
+  grills_mombar: 'ممبار.jpeg',
+  grills_sausage: 'سجق.jpeg',
+  grills_shishtawook: 'شيش طاووق.jpg',
+  grills_pigeon: 'فرد حمام.jpg',
+  // Kitchen
+  kitchen_veg: 'طبق أرز بالخلطة.webp',
+  kitchen_okra: 'طاجن بامية باللحمة.jpg',
+  kitchen_pasta: 'طاجن مكرونه نجرسكو.jpg',
+  kitchen_bechamel: 'طاجن مكرونة بشاميل.jpg',
+  kitchen_grapeleaves: 'طبق ورق عنب.jpeg',
+  kitchen_samosa: 'طبق سمبوسه لحمه.jpg',
+  kitchen_rice: 'طبق أرز بسمتي.jpeg',
+  kitchen_soup: 'شوربة كوارع.jpg',
+  // Meals & Trays
+  meals_default: 'ربع فرخة + 2 قطعة كفته + عيش وسلطات.jpg',
+  trays_default: 'فرخه + نص كباب + نص كفته + 5 فرد حمام + أرز بسمتي + طبق ورق عنب + طبق سمبوسه.jpg',
+  // Sandwiches & Hawawshi
+  sandwich_kofta: 'سندوتش كفته كبير.jpg',
+  hawawshi: 'حواوشي وش بيتزا.jpg',
+  hawawshi_pizza: 'حواوشي وش بيتزا.jpg',
+  // Pizza
+  pizza_margherita: 'حواوشي وش بيتزا.jpg',
+  pizza_cheese: 'كريب ميكس جبن.jpeg',
+  pizza_meat: 'حواوشي وش بيتزا.jpg',
+  pizza_chicken: 'كريب بانيه.jpg',
+  // Feteer
+  feteer_savory: 'كريب بطاطس.jpg',
+  feteer_meat: 'كريب لحمة مفرومة.jpg',
+  feteer_sweet: 'كريب بطاطس موتزاريلا.jpg',
+  feteer_choco: 'كريب ميكس جبن.jpeg',
+  // Crepe
+  crepe_cheese: 'كريب بطاطس.jpg',
+  crepe_meat: 'كريب لحمة مفرومة.jpg',
+  crepe_chicken: 'كريب بانيه.jpg',
+  crepe_spicy: 'كريب زنجر حار.jpg',
+  potato_mix: 'كريسبي + بطاطس.jpg',
+  // Appetizers
+  appetizers_fries: 'باكيت بطاطس.jpg',
+  appetizers_sauce: 'علبة رانش.jpg',
+  extras: 'إضافة لحوم.jpg',
+};
+
+const FALLBACK_IMG = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23E8E8E8" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" font-size="20" fill="%23999" text-anchor="middle" dominant-baseline="middle"%3Eصورة الطبق%3C/text%3E%3C/svg%3E';
+
+const MENU = [
+  /* المشويات */
+  {id:'g1', cat:'grills', name:'كباب ضاني', img:IMG.grills_kebab, badge:'hot', prices:[{l:'ربع',v:190},{l:'نص',v:380},{l:'3/4',v:570},{l:'كيلو',v:760}]},
+  {id:'g2', cat:'grills', name:'كبده ضاني', img:IMG.grills_liver, prices:[{l:'ربع',v:190},{l:'نص',v:380},{l:'3/4',v:570},{l:'كيلو',v:760}]},
+  {id:'g3', cat:'grills', name:'طرب ضاني', img:IMG.grills_kebab, prices:[{l:'ربع',v:125},{l:'نص',v:240},{l:'3/4',v:360},{l:'كيلو',v:480}]},
+  {id:'g4', cat:'grills', name:'كفته ضاني', img:IMG.grills_kofta, badge:'hot', prices:[{l:'ربع',v:110},{l:'نص',v:210},{l:'3/4',v:315},{l:'كيلو',v:420}]},
+  {id:'g5', cat:'grills', name:'نيفه ضاني', img:IMG.grills_kebab, prices:[{l:'ربع',v:180},{l:'نص',v:350},{l:'3/4',v:525},{l:'كيلو',v:700}]},
+  {id:'g6', cat:'grills', name:'مشكل كباب + كفته', img:IMG.grills_kebab, badge:'hot', prices:[{l:'ربع',v:155},{l:'نص',v:300},{l:'3/4',v:450},{l:'كيلو',v:600}]},
+  {id:'g7', cat:'grills', name:'مشكل طرب + كفته', img:IMG.grills_kofta, prices:[{l:'ربع',v:120},{l:'نص',v:230},{l:'3/4',v:345},{l:'كيلو',v:460}]},
+  {id:'g8', cat:'grills', name:'فرخه شيش', img:IMG.grills_chicken, prices:[{l:'ربع',v:80},{l:'نص',v:150},{l:'3/4',v:225},{l:'كيلو',v:300}]},
+  {id:'g9', cat:'grills', name:'فرخه تكا', img:IMG.grills_chicken, prices:[{l:'ربع',v:80},{l:'نص',v:150},{l:'3/4',v:225},{l:'كيلو',v:300}]},
+  {id:'g10', cat:'grills', name:'ممبار', img:IMG.grills_mombar, prices:[{l:'ربع',v:70},{l:'نص',v:130},{l:'3/4',v:195},{l:'كيلو',v:260}]},
+  {id:'g11', cat:'grills', name:'سجق', img:IMG.grills_sausage, prices:[{l:'ربع',v:90},{l:'نص',v:170},{l:'3/4',v:255},{l:'كيلو',v:340}]},
+  {id:'g12', cat:'grills', name:'شيش طاووق', img:IMG.grills_shishtawook, badge:'hot', prices:[{l:'ربع',v:95},{l:'نص',v:175},{l:'3/4',v:270},{l:'كيلو',v:350}]},
+  {id:'g13', cat:'grills', name:'موزه ضاني', img:IMG.grills_kebab, prices:[{l:'كيلو',v:250}]},
+  {id:'g14', cat:'grills', name:'ورقة لحمه', img:IMG.grills_kebab, prices:[{l:'كيلو',v:185}]},
+  {id:'g15', cat:'grills', name:'فرد حمام', img:IMG.grills_pigeon, prices:[{l:'فرد',v:140}]},
+
+  /* الطواجن */
+  {id:'k1', cat:'tajines', name:'طاجن خضار باللحمة', img:IMG.kitchen_veg, desc:'يقدم مع طبق أرز بسمتي', prices:[{l:'السعر',v:165}]},
+  {id:'k2', cat:'tajines', name:'طاجن بطاطس باللحمة', img:IMG.kitchen_veg, desc:'يقدم مع طبق أرز بسمتي', prices:[{l:'السعر',v:165}]},
+  {id:'k3', cat:'tajines', name:'طاجن بامية باللحمة', img:IMG.kitchen_okra, desc:'يقدم مع طبق أرز بسمتي', prices:[{l:'السعر',v:165}]},
+  {id:'k4', cat:'tajines', name:'طاجن كوارع بلدي', img:IMG.kitchen_veg, desc:'يقدم مع طبق أرز بسمتي', prices:[{l:'السعر',v:170}]},
+  {id:'k5', cat:'tajines', name:'طاجن مكرونه نجرسكو', img:IMG.kitchen_pasta, prices:[{l:'السعر',v:60}]},
+  {id:'k6', cat:'tajines', name:'طاجن مكرونة بشاميل', img:IMG.kitchen_bechamel, prices:[{l:'السعر',v:40}]},
+  {id:'k7', cat:'tajines', name:'طبق ورق عنب', img:IMG.kitchen_grapeleaves, badge:'fresh', prices:[{l:'السعر',v:50}]},
+  {id:'k8', cat:'tajines', name:'طبق سمبوسه لحمه', img:IMG.kitchen_samosa, prices:[{l:'السعر',v:55}]},
+  {id:'k9', cat:'tajines', name:'طبق أرز بسمتي', img:IMG.kitchen_rice, prices:[{l:'السعر',v:25}]},
+  {id:'k10', cat:'tajines', name:'طبق أرز بالخلطة', img:IMG.kitchen_rice, prices:[{l:'السعر',v:25}]},
+  {id:'k11', cat:'tajines', name:'شوربة كوارع', img:IMG.kitchen_soup, prices:[{l:'السعر',v:10}]},
+  {id:'k12', cat:'tajines', name:'شوربة حمام', img:IMG.kitchen_soup, prices:[{l:'السعر',v:10}]},
+
+  /* الوجبات */
+  {id:'m1', cat:'meals', name:'1/4 فرخة + 2 قطعة كفته + عيش وسلطات', img:IMG.meals_default, prices:[{l:'السعر',v:115}]},
+  {id:'m2', cat:'meals', name:'1/4 فرخة + 1/8 كفته + عيش وسلطات', img:IMG.meals_default, prices:[{l:'السعر',v:130}]},
+  {id:'m3', cat:'meals', name:'1/4 فرخة + 1/4 كفته ضاني + عيش وسلطات', img:IMG.meals_default, prices:[{l:'السعر',v:180}]},
+  {id:'m4', cat:'meals', name:'1/4 كباب + 1/8 كفته ضاني + عيش وسلطات', img:IMG.meals_default, badge:'hot', prices:[{l:'السعر',v:250}]},
+  {id:'m5', cat:'meals', name:'1/4 كباب + 1/8 طرب ضاني + عيش وسلطات', img:IMG.meals_default, prices:[{l:'السعر',v:250}]},
+  {id:'m6', cat:'meals', name:'1/4 كفته ضاني + 1/4 طرب ضاني + عيش وسلطات', img:IMG.meals_default, prices:[{l:'السعر',v:220}]},
+  {id:'m7', cat:'meals', name:'1/8 كفته ضاني + 1/8 طرب ضاني + 1/4 ممبار', img:IMG.meals_default, prices:[{l:'السعر',v:180}]},
+  {id:'m8', cat:'meals', name:'1/4 شيش طاووق + 1/8 كفته + 1/4 سجق', img:IMG.meals_default, badge:'hot', prices:[{l:'السعر',v:235}]},
+
+  /* الصواني */
+  {id:'t1', cat:'trays', name:'صينية 1180', img:IMG.trays_default, desc:'1/2 كباب + 1/2 طرب + 1/2 كفته + 1/2 ممبار + 2 حواوشي + أرز بسمتي + طبق ورق عنب', badge:'hot', prices:[{l:'السعر',v:1180}]},
+  {id:'t2', cat:'trays', name:'صينية 990', img:IMG.trays_default, desc:'فرخه + 1/2 كفته + 1/2 طرب + 1/2 ممبار + 4 حواوشي + أرز بسمتي', prices:[{l:'السعر',v:990}]},
+  {id:'t3', cat:'trays', name:'صينية 1580', img:IMG.trays_default, desc:'1/2 فرخه + 1/2 كباب + 1/2 كفته + 5 فرد حمام + أرز بسمتي + طبق ورق عنب + طبق سمبوسه', prices:[{l:'السعر',v:1580}]},
+  {id:'t4', cat:'trays', name:'صينية 640', img:IMG.trays_default, desc:'4/3 فرخه + 1/4 كفته + 1/4 ممبار + 1/4 طرب + 3 حواوشي + أرز بسمتي + طبق ورق عنب', prices:[{l:'السعر',v:640}]},
+
+  /* السندوتشات وحواوشي */
+  {id:'s1', cat:'sandwiches', name:'سندوتش كفته كبير', img:IMG.sandwich_kofta, prices:[{l:'السعر',v:30}]},
+  {id:'s2', cat:'sandwiches', name:'سندوتش كفته صغير', img:IMG.sandwich_kofta, prices:[{l:'السعر',v:25}]},
+  {id:'s3', cat:'sandwiches', name:'سندوتش طرب', img:IMG.sandwich_kofta, prices:[{l:'السعر',v:60}]},
+  {id:'s4', cat:'sandwiches', name:'حواوشي ضاني', img:IMG.hawawshi, badge:'hot', prices:[{l:'السعر',v:45}]},
+  {id:'s5', cat:'sandwiches', name:'حواوشي كبير', img:IMG.hawawshi, prices:[{l:'السعر',v:30}]},
+  {id:'s6', cat:'sandwiches', name:'حواوشي صغير', img:IMG.hawawshi, prices:[{l:'السعر',v:25}]},
+  {id:'s7', cat:'sandwiches', name:'حواوشي وش بيتزا', img:IMG.hawawshi_pizza, badge:'hot', prices:[{l:'السعر',v:75}]},
+
+  /* البيتزا */
+  {id:'p1', cat:'pizza', name:'مارجريتا', img:IMG.pizza_margherita, badge:'fresh', prices:[{l:'صغير',v:80},{l:'وسط',v:95},{l:'كبير',v:110}]},
+  {id:'p2', cat:'pizza', name:'ميكس جبن', img:IMG.pizza_cheese, prices:[{l:'صغير',v:85},{l:'وسط',v:100},{l:'كبير',v:115}]},
+  {id:'p3', cat:'pizza', name:'سوسيس', img:IMG.pizza_meat, prices:[{l:'صغير',v:75},{l:'وسط',v:95},{l:'كبير',v:115}]},
+  {id:'p4', cat:'pizza', name:'لحمة مفرومة', img:IMG.pizza_meat, prices:[{l:'صغير',v:85},{l:'وسط',v:105},{l:'كبير',v:125}]},
+  {id:'p5', cat:'pizza', name:'فاهيتا فراخ', img:IMG.pizza_chicken, prices:[{l:'صغير',v:95},{l:'وسط',v:115},{l:'كبير',v:135}]},
+  {id:'p6', cat:'pizza', name:'تشكن باربيكيو', img:IMG.pizza_chicken, prices:[{l:'صغير',v:95},{l:'وسط',v:115},{l:'كبير',v:135}]},
+  {id:'p7', cat:'pizza', name:'تشكن رانش', img:IMG.pizza_chicken, prices:[{l:'صغير',v:95},{l:'وسط',v:115},{l:'كبير',v:135}]},
+  {id:'p8', cat:'pizza', name:'ميكس لحوم', img:IMG.pizza_meat, prices:[{l:'صغير',v:95},{l:'وسط',v:115},{l:'كبير',v:135}]},
+  {id:'p9', cat:'pizza', name:'شاورما فراخ', img:IMG.pizza_chicken, badge:'hot', prices:[{l:'صغير',v:90},{l:'وسط',v:110},{l:'كبير',v:130}]},
+  {id:'p10', cat:'pizza', name:'شيش', img:IMG.pizza_meat, prices:[{l:'صغير',v:90},{l:'وسط',v:120},{l:'كبير',v:130}]},
+  {id:'p11', cat:'pizza', name:'ميكس فراخ', img:IMG.pizza_chicken, prices:[{l:'صغير',v:95},{l:'وسط',v:115},{l:'كبير',v:135}]},
+  {id:'p12', cat:'pizza', name:'ميكس الأمير (لحوم + فراخ)', img:IMG.pizza_meat, badge:'hot', prices:[{l:'صغير',v:105},{l:'وسط',v:125},{l:'كبير',v:145}]},
+
+  /* كريب جبن */
+  {id:'cc1', cat:'crepe-cheese', name:'كريب بطاطس', img:IMG.crepe_cheese, prices:[{l:'عادي',v:45},{l:'وش جبنة',v:60}]},
+  {id:'cc2', cat:'crepe-cheese', name:'كريب بطاطس موتزاريلا', img:IMG.crepe_cheese, prices:[{l:'عادي',v:45}]},
+  {id:'cc3', cat:'crepe-cheese', name:'كريب ميكس جبن', img:IMG.crepe_cheese, prices:[{l:'عادي',v:60}]},
+
+  /* كريب لحوم */
+  {id:'cm1', cat:'crepe-meat', name:'كريب الأمير (كفته ضاني)', img:IMG.crepe_meat, badge:'hot', prices:[{l:'عادي',v:85},{l:'وش جبنة',v:105}]},
+  {id:'cm2', cat:'crepe-meat', name:'كريب سوسيس', img:IMG.crepe_meat, prices:[{l:'عادي',v:65},{l:'وش جبنة',v:85}]},
+  {id:'cm3', cat:'crepe-meat', name:'كريب لحمة مفرومة', img:IMG.crepe_meat, prices:[{l:'عادي',v:75},{l:'وش جبنة',v:95}]},
+  {id:'cm4', cat:'crepe-meat', name:'كريب فاهيتا لحمة', img:IMG.crepe_meat, prices:[{l:'عادي',v:85},{l:'وش جبنة',v:105}]},
+
+  /* كريب فراخ */
+  {id:'ck1', cat:'crepe-chicken', name:'كريب بانيه', img:IMG.crepe_chicken, prices:[{l:'عادي',v:70},{l:'وش جبنة',v:90}]},
+  {id:'ck2', cat:'crepe-chicken', name:'كريب كرسبي', img:IMG.crepe_chicken, badge:'hot', prices:[{l:'عادي',v:70},{l:'وش جبنة',v:90}]},
+  {id:'ck3', cat:'crepe-chicken', name:'كريب زنجر حار', img:IMG.crepe_spicy, badge:'hot', prices:[{l:'عادي',v:80},{l:'وش جبنة',v:100}]},
+  {id:'ck4', cat:'crepe-chicken', name:'كريب استربس', img:IMG.crepe_chicken, prices:[{l:'عادي',v:80},{l:'وش جبنة',v:100}]},
+  {id:'ck5', cat:'crepe-chicken', name:'كريب شيش طاووق', img:IMG.crepe_chicken, prices:[{l:'عادي',v:80},{l:'وش جبنة',v:100}]},
+  {id:'ck6', cat:'crepe-chicken', name:'كريب شاورما فراخ', img:IMG.crepe_chicken, badge:'hot', prices:[{l:'عادي',v:80},{l:'وش جبنة',v:100}]},
+  {id:'ck7', cat:'crepe-chicken', name:'كريب فاهيتا فراخ', img:IMG.crepe_chicken, prices:[{l:'عادي',v:90},{l:'وش جبنة',v:105}]},
+  {id:'ck8', cat:'crepe-chicken', name:'كريب سوبر كرنشي', img:IMG.crepe_chicken, badge:'hot', prices:[{l:'عادي',v:85},{l:'وش جبنة',v:105}]},
+
+  /* ميكس بطاطس */
+  {id:'pm1', cat:'potato', name:'كريسبي + بطاطس', img:IMG.potato_mix, prices:[{l:'عادي',v:85},{l:'وش جبنة',v:105}]},
+  {id:'pm2', cat:'potato', name:'زنجر + بطاطس', img:IMG.potato_mix, badge:'hot', prices:[{l:'عادي',v:95},{l:'وش جبنة',v:115}]},
+  {id:'pm3', cat:'potato', name:'شاورما + بطاطس', img:IMG.potato_mix, prices:[{l:'عادي',v:95},{l:'وش جبنة',v:115}]},
+  {id:'pm4', cat:'potato', name:'بانيه + بطاطس', img:IMG.potato_mix, prices:[{l:'عادي',v:85},{l:'وش جبنة',v:105}]},
+
+  /* ميكس متنوع */
+  {id:'cx1', cat:'crepe-mix', name:'ميكس فراخ', img:IMG.crepe_chicken, prices:[{l:'عادي',v:90},{l:'وش جبنة',v:110}]},
+  {id:'cx2', cat:'crepe-mix', name:'ميكس لحوم', img:IMG.crepe_meat, prices:[{l:'عادي',v:85},{l:'وش جبنة',v:105}]},
+  {id:'cx3', cat:'crepe-mix', name:'سوبر ميكس الأمير', img:IMG.crepe_meat, badge:'hot', prices:[{l:'عادي',v:100},{l:'وش جبنة',v:120}]},
+
+  /* المقبلات والإضافات */
+  {id:'ap1', cat:'appetizers', name:'باكيت بطاطس', img:IMG.appetizers_fries, prices:[{l:'السعر',v:15}]},
+  {id:'ap2', cat:'appetizers', name:'علبة رانش', img:IMG.appetizers_sauce, prices:[{l:'السعر',v:15}]},
+  {id:'ap3', cat:'appetizers', name:'علبة باربيكيو', img:IMG.appetizers_sauce, prices:[{l:'السعر',v:15}]},
+  {id:'ap4', cat:'appetizers', name:'بطاطس صوص شيدر', img:IMG.appetizers_fries, prices:[{l:'السعر',v:25}]},
+  {id:'ex1', cat:'appetizers', name:'إضافة لحوم', img:IMG.extras, prices:[{l:'السعر',v:30}]},
+  {id:'ex2', cat:'appetizers', name:'إضافة فراخ', img:IMG.extras, prices:[{l:'السعر',v:30}]},
+  {id:'ex3', cat:'appetizers', name:'إضافة مشروم', img:IMG.extras, prices:[{l:'السعر',v:15}]},
+  {id:'ex4', cat:'appetizers', name:'إضافة جبن', img:IMG.extras, prices:[{l:'السعر',v:20}]},
+  {id:'ex5', cat:'appetizers', name:'إضافة بطاطس', img:IMG.extras, prices:[{l:'السعر',v:15}]},
+  {id:'ex6', cat:'appetizers', name:'إضافة رانش', img:IMG.extras, prices:[{l:'السعر',v:15}]},
+  {id:'ex7', cat:'appetizers', name:'إضافة شيدر', img:IMG.extras, prices:[{l:'السعر',v:15}]},
+];
+
+const CAT_LABELS = {
+  grills:'مشويات', tajines:'مطبخ', meals:'وجبة', trays:'صينية', sandwiches:'سندوتش',
+  pizza:'بيتزا', 'crepe-cheese':'كريب جبن', 'crepe-meat':'كريب لحوم', 'crepe-chicken':'كريب فراخ',
+  potato:'ميكس بطاطس', 'crepe-mix':'ميكس متنوع', appetizers:'مقبلات وإضافات'
+};
+
+const BADGE_MAP = {
+  hot: {label:'الأكثر مبيعاً 🔥', cls:'bg-brand-ember text-white'},
+  spicy: {label:'سبايسي 🌶️', cls:'bg-orange-600 text-white'},
+  fresh: {label:'طازج 🌿', cls:'bg-emerald-600 text-white'},
+};
+
+/* ================= إدارة المظهر (Light/Dark Mode) ================= */
+function initTheme(){
+  const isDark = localStorage.getItem('amir_dark_mode');
+  if(isDark === null){
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('amir_dark_mode', 'false');
+    updateThemeIcon();
+  } else if(isDark === 'true'){
+    document.documentElement.classList.add('dark');
+    updateThemeIcon();
+  }
+}
+
+function toggleTheme(){
+  const isDark = document.documentElement.classList.contains('dark');
+  if(isDark){
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('amir_dark_mode', 'false');
+  } else {
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('amir_dark_mode', 'true');
+  }
+  updateThemeIcon();
+}
+
+function updateThemeIcon(){
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('theme-toggle').innerText = isDark ? '🌙' : '☀️';
+}
+
+/* ================= عرض القائمة ================= */
+function renderMenu(cat){
+  const container = document.getElementById('menu-container');
+  const returnBtn = document.getElementById('return-categories-btn');
+  let items = MENU;
+
+  if(cat !== 'all'){
+    items = MENU.filter(i => i.cat === cat);
+    returnBtn.classList.remove('hidden');
+  } else {
+    returnBtn.classList.add('hidden');
+  }
+
+  container.innerHTML = items.map(item => `
+    <div class="bg-white rounded-2xl overflow-hidden menu-card cursor-pointer hover:shadow-xl transition-all" onclick="openDishModal('${item.id}')">
+      <div class="relative overflow-hidden bg-stone-100 h-40">
+        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300" onerror="this.src='${FALLBACK_IMG}'">
+        ${item.badge ? `<div class="absolute top-3 right-3 bg-brand-ember text-white text-xs font-bold px-3 py-1.5 rounded-full">${BADGE_MAP[item.badge]?.label || 'جديد'}</div>` : ''}
+      </div>
+      <div class="p-4">
+        <h3 class="font-bold text-sm mb-2 line-clamp-2">${item.name}</h3>
+        ${item.desc ? `<p class="text-xs text-stone-600 mb-3 line-clamp-1">${item.desc}</p>` : ''}
+        <div class="flex justify-between items-center">
+          <span class="text-xs text-stone-500">من ${item.prices[0].v} ج.م</span>
+          <span class="text-xs font-bold text-white bg-brand-ember px-2 py-1 rounded">إضافة</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterMenu(cat, ev){
+  currentFilter = cat;
+  document.querySelectorAll('.menu-filter-btn').forEach(b => {
+    b.classList.remove('active','bg-gradient-to-l','from-brand-ember','to-brand-emberBright','text-white','shadow-md');
+    b.classList.add('bg-white','border-2','border-stone-200','text-brand-char','font-semibold');
+  });
+  const b = ev.currentTarget;
+  b.classList.remove('bg-white','border-2','border-stone-200','text-brand-char','font-semibold');
+  b.classList.add('active','bg-gradient-to-l','from-brand-ember','to-brand-emberBright','text-white','shadow-md');
+  renderMenu(cat);
+  window.scrollTo({top: document.getElementById('menu-container').offsetTop - 100, behavior:'smooth'});
+}
+
+/* ================= مودال الطبق ================= */
+function openDishModal(itemId){
+  const item = MENU.find(i => i.id === itemId);
+  if(!item) return;
+  activeDish = item;
+  activeDishSize = item.prices[0];
+  activeDishQty = 1;
+
+  document.getElementById('dish-modal-img').src = item.img;
+  document.getElementById('dish-modal-img').onerror = function(){ this.src = FALLBACK_IMG; };
+  document.getElementById('dish-modal-name').innerText = item.name;
+  document.getElementById('dish-modal-cat').innerText = CAT_LABELS[item.cat];
+  document.getElementById('dish-modal-desc').innerText = item.desc || '';
+  document.getElementById('dish-modal-desc').style.display = item.desc ? 'block' : 'none';
+  document.getElementById('dish-modal-qty').innerText = '1';
+
+  const sizesWrap = document.getElementById('dish-modal-sizes');
+  sizesWrap.innerHTML = item.prices.map((p, idx) => `
+    <button onclick="selectDishSize(${idx})" data-idx="${idx}" class="dish-size-btn ${idx===0?'bg-brand-ember text-white border-brand-ember':'bg-white border-stone-300'} border-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all">
+      ${p.l} — ${p.v} ج.م
+    </button>`).join('');
+
+  updateDishModalTotal();
+  const modal = document.getElementById('dish-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function selectDishSize(idx){
+  activeDishSize = activeDish.prices[idx];
+  document.querySelectorAll('.dish-size-btn').forEach((btn,i) => {
+    if(i === idx){
+      btn.classList.add('bg-brand-ember','text-white','border-brand-ember');
+      btn.classList.remove('bg-white','border-stone-300');
+    } else {
+      btn.classList.remove('bg-brand-ember','text-white','border-brand-ember');
+      btn.classList.add('bg-white','border-stone-300');
+    }
+  });
+  updateDishModalTotal();
+}
+
+function changeDishQty(delta){
+  activeDishQty = Math.max(1, activeDishQty + delta);
+  document.getElementById('dish-modal-qty').innerText = activeDishQty;
+  updateDishModalTotal();
+}
+
+function updateDishModalTotal(){
+  const total = activeDishSize.v * activeDishQty;
+  document.getElementById('dish-modal-total').innerText = total % 1 === 0 ? total : total.toFixed(2);
+}
+
+function closeDishModal(){
+  const modal = document.getElementById('dish-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function confirmAddToCart(){
+  const existing = cart.find(c => c.itemId === activeDish.id && c.sizeLabel === activeDishSize.l);
+  if(existing){
+    existing.qty += activeDishQty;
+  } else {
+    cart.push({
+      itemId: activeDish.id,
+      name: activeDish.name,
+      sizeLabel: activeDishSize.l,
+      unitPrice: activeDishSize.v,
+      qty: activeDishQty,
+      weight: activeDishSize.l
+    });
+  }
+  updateCartUI();
+  closeDishModal();
+  showToast(`تمت إضافة "${activeDish.name}" للسلة ✅`);
+}
+
+/* ================= واجهة السلة ================= */
+function updateCartUI(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  const badge = document.getElementById('cart-count-badge');
+  const navCount = document.getElementById('nav-cart-count');
+  
+  if(count > 0){
+    badge?.classList.remove('hidden');
+    navCount?.classList.remove('hidden');
+    badge.innerText = count;
+    navCount.innerText = count;
+  } else {
+    badge?.classList.add('hidden');
+    navCount?.classList.add('hidden');
+  }
+
+  renderCartItems();
+}
+
+function cartTotal(){
+  return cart.reduce((s,c)=>s + c.unitPrice*c.qty, 0);
+}
+
+function renderCartItems(){
+  const list = document.getElementById('cart-items-list');
+  const empty = document.getElementById('cart-empty-state');
+  const checkoutBtn = document.getElementById('cart-checkout-btn');
+
+  if(cart.length === 0){
+    list.innerHTML = '';
+    empty.classList.remove('hidden');
+    checkoutBtn.disabled = true;
+    checkoutBtn.classList.add('opacity-40','pointer-events-none');
+  } else {
+    empty.classList.add('hidden');
+    checkoutBtn.disabled = false;
+    checkoutBtn.classList.remove('opacity-40','pointer-events-none');
+    list.innerHTML = cart.map((c, idx) => {
+      const weightSymbol = getWeightSymbol(c.weight);
+      return `
+        <div class="flex items-start gap-2 bg-stone-50 rounded-lg p-3 text-sm">
+          <div class="flex-1 min-w-0">
+            <div class="font-bold line-clamp-1">${c.name}</div>
+            <div class="text-xs text-stone-600">${weightSymbol ? weightSymbol + ' | ' : ''}${c.unitPrice} ج.م</div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="changeCartQty(${idx},-1)" class="w-6 h-6 rounded-full bg-white border border-stone-300 font-bold flex items-center justify-center text-sm">−</button>
+            <span class="font-bold w-4 text-center text-sm">${c.qty}</span>
+            <button onclick="changeCartQty(${idx},1)" class="w-6 h-6 rounded-full bg-white border border-stone-300 font-bold flex items-center justify-center text-sm">+</button>
+          </div>
+          <div class="font-bold text-brand-ember text-sm w-12 text-right">${c.unitPrice*c.qty}ج.م</div>
+          <button onclick="confirmDeleteItem(${idx}, '${c.name}')" class="text-stone-400 hover:text-brand-ember text-base">✕</button>
+        </div>`;
+    }).join('');
+  }
+
+  const total = cartTotal();
+  document.getElementById('cart-total').innerText = total + ' ج.م';
+}
+
+function getWeightSymbol(weight){
+  if(weight === 'ربع') return '١/٤';
+  if(weight === 'نص') return '١/٢';
+  if(weight === '3/4' || weight === 'ثلاثة أرباع') return '٣/٤';
+  if(weight === 'كيلو') return 'ك';
+  if(weight === 'عادي') return '';
+  if(weight === 'صغير') return 'ص';
+  if(weight === 'وسط') return 'و';
+  if(weight === 'كبير') return 'ك';
+  return '';
+}
+
+function changeCartQty(idx, delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty <= 0) cart.splice(idx,1);
+  updateCartUI();
+}
+
+function confirmDeleteItem(idx, name){
+  deleteConfirmIndex = idx;
+  document.getElementById('delete-confirm-message').innerText = `هل أنت متأكد من حذف طلب ${name}؟`;
+  document.getElementById('delete-confirm-yes').onclick = function(){ deleteCartItem(idx); closeDeleteConfirm(); };
+  document.getElementById('delete-confirm-modal').classList.remove('hidden');
+}
+
+function deleteCartItem(idx){
+  cart.splice(idx,1);
+  updateCartUI();
+  showToast('تم حذف المنتج من السلة ✅');
+}
+
+function closeDeleteConfirm(){
+  document.getElementById('delete-confirm-modal').classList.add('hidden');
+}
+
+function openCart(){
+  const modal = document.getElementById('cart-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  renderCartItems();
+}
+
+function closeCart(){
+  const modal = document.getElementById('cart-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+/* ================= الخطوة الأولى: المقبلات والإضافات ================= */
+function proceedToCheckout(){
+  if(cart.length === 0){
+    showToast('السلة فارغة، من فضلك اختر أصناف أولاً!');
+    return;
+  }
+  closeCart();
+  renderAppetizersModal();
+  document.getElementById('appetizers-modal').classList.remove('hidden');
+}
+
+function renderAppetizersModal(){
+  const appetizerItems = MENU.filter(i => i.cat === 'appetizers');
+  const grid = document.getElementById('appetizers-grid');
+  grid.innerHTML = appetizerItems.map(item => `
+    <button onclick="addAppetizer('${item.id}')" class="bg-stone-50 hover:bg-stone-100 rounded-lg p-2 text-center transition-all cursor-pointer border-2 border-transparent hover:border-brand-ember">
+      <div class="text-2xl mb-1">🍟</div>
+      <div class="text-xs font-bold line-clamp-2">${item.name}</div>
+      <div class="text-xs text-stone-600">${item.prices[0].v} ج.م</div>
+    </button>`).join('');
+}
+
+function addAppetizer(id){
+  const item = MENU.find(i => i.id === id);
+  const existing = cart.find(c => c.itemId === item.id && c.sizeLabel === item.prices[0].l);
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({
+      itemId: item.id,
+      name: item.name,
+      sizeLabel: item.prices[0].l,
+      unitPrice: item.prices[0].v,
+      qty: 1,
+      weight: item.prices[0].l
+    });
+  }
+  updateCartUI();
+  showToast(`تمت إضافة "${item.name}" ✅`);
+}
+
+function skipAppetizers(){
+  proceedToCheckoutStep2();
+}
+
+function proceedToCheckoutStep2(){
+  document.getElementById('appetizers-modal').classList.add('hidden');
+  document.getElementById('checkout-modal').classList.remove('hidden');
+  const total = cartTotal();
+  document.getElementById('checkout-subtotal').innerText = total + ' ج.م';
+  document.getElementById('checkout-total').innerText = '~ ' + total + ' ج.م + توصيل';
+
+  const savedName = localStorage.getItem('amir_customer_name');
+  const savedPhone = localStorage.getItem('amir_customer_phone');
+  if(savedName) document.getElementById('checkout-name').value = savedName;
+  if(savedPhone) document.getElementById('checkout-phone').value = savedPhone;
+}
+
+function closeCheckout(){
+  document.getElementById('checkout-modal').classList.add('hidden');
+}
+
+function submitOrder(e){
+  e.preventDefault();
+  const name = document.getElementById('checkout-name').value;
+  const phone = document.getElementById('checkout-phone').value;
+  const address = document.getElementById('checkout-address').value;
+
+  if(!name || !phone || !address){
+    showToast('من فضلك ملأ جميع البيانات');
+    return;
+  }
+
+  localStorage.setItem('amir_customer_name', name);
+  localStorage.setItem('amir_customer_phone', phone);
+
+  const message = formatOrderMessage(name, address);
+  const waLink = `https://wa.me/201234567890?text=${encodeURIComponent(message)}`;
+  window.open(waLink, '_blank');
+
+  setTimeout(() => {
+    cart = [];
+    updateCartUI();
+    closeCheckout();
+    showToast('تم إرسال طلبك عبر واتس آب بنجاح! 🎉');
+    setTimeout(() => {
+      window.scrollTo(0,0);
+      const allBtn = document.querySelector('[onclick*="filterMenu(\'all\'"]');
+      if(allBtn) filterMenu('all', {currentTarget: allBtn});
+    }, 500);
+  }, 500);
+}
+
+function formatOrderMessage(name, address){
+  let msg = `🎉 *طلب جديد من مطعم الأمير*\n\n`;
+  msg += `👤 *الاسم:* ${name}\n`;
+  msg += `📱 *الهاتف:* ${document.getElementById('checkout-phone').value}\n\n`;
+  msg += `🍽️ *تفاصيل الطلب:*\n`;
+  msg += `${'='.repeat(30)}\n`;
+  
+  cart.forEach(c => {
+    const symbol = getWeightSymbol(c.weight);
+    let itemName = c.name.replace(/^ك\s+/, '');
+    msg += `${symbol ? symbol + ' ' : ''}${itemName}\n`;
+    msg += `   العدد: ${c.qty} | السعر: ${c.unitPrice * c.qty} ج.م\n`;
+  });
+  
+  msg += `${'='.repeat(30)}\n`;
+  msg += `💰 *الإجمالي:* ${cartTotal()} ج.م\n\n`;
+  msg += `📍 *العنوان:*\n${address}`;
+  return msg;
+}
+
+/* ================= أرقام الهاتف ================= */
+function showPhoneNumberModal(){
+  document.getElementById('phone-modal').classList.remove('hidden');
+}
+
+function closePhoneModal(){
+  document.getElementById('phone-modal').classList.add('hidden');
+}
+
+/* ================= PWA ================= */
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('pwa-prompt').style.transform = 'translateY(0)';
+});
+
+function installPWA(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(choice => {
+      if(choice.outcome === 'accepted') showToast('تم تثبيت التطبيق بنجاح! 🚀');
+      deferredPrompt = null;
+    });
+    closePWAPrompt();
+  }
+}
+
+function closePWAPrompt(){
+  document.getElementById('pwa-prompt').style.transform = 'translateY(100%)';
+}
+
+/* ================= إخطارات ================= */
+function showToast(msg){
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'bg-brand-ember text-white px-6 py-3 rounded-lg shadow-lg slide-up-anim';
+  toast.innerText = msg;
+  container.appendChild(toast);
+  setTimeout(() => { toast.remove(); }, 3000);
+}
+
+/* ================= التهيئة ================= */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  initTheme();
+  renderMenu('all');
+  updateCartUI();
+  setTimeout(() => {
+    loader.classList.add('opacity-0');
+    loader.style.transition = 'opacity .5s ease';
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      window.scrollTo(0,0);
+    }, 500);
+  }, 1400);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+});
+</script>
+
+</body>
+</html>
